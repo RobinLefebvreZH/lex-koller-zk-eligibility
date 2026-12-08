@@ -8,7 +8,7 @@ Zero-knowledge proof of Lex Koller (BewG) eligibility for tokenised Swiss real e
 
 Tokenised shares of a Swiss residential real estate company may only reach holders who are not persons abroad under the Lex Koller (BewG), unless an authorisation exists. Today, platforms enforce this by writing identity claims next to each wallet, so the whole market can read them. This project replaces that public claim with a zero-knowledge proof: the ledger learns that the holder is eligible, and nothing else. The issuer still knows its investors and can answer the cantonal authority, because privacy is gained towards the market, not towards the State.
 
-The design follows the working paper *Proving Eligibility Without Disclosure* by Robin Gregory Lefebvre (November 2026), included in [docs/paper/](docs/paper/) as PDF and Word files.
+The design follows the working paper *Proving Eligibility Without Disclosure* by Robin Lefebvre (November 2026), included in [docs/paper/](docs/paper/) as PDF and Word files.
 
 ## Goal
 
@@ -70,8 +70,8 @@ docs/                           architecture, legal basis, sources, open questio
 Requires [Foundry](https://getfoundry.sh) 1.10.1 or later and Node.js 22 or later.
 
 ```bash
-git clone https://github.com/RobinLefebvreZH/06-lex-koller-zk-eligibility.git
-cd 06-lex-koller-zk-eligibility
+git clone https://github.com/RobinLefebvreZH/lex-koller-zk-eligibility.git
+cd lex-koller-zk-eligibility
 npm run setup:contracts
 forge test
 npm install
@@ -85,10 +85,10 @@ npm test
 After copying `.env.example` to `.env` and filling it in, from an account that holds Sepolia ETH (its key in Foundry's encrypted keystore, never in `.env`):
 
 ```bash
-forge script script/Deploy.s.sol --rpc-url sepolia --account <name> --broadcast --slow --skip-simulation --with-gas-price 100000 --priority-gas-price 10000
+forge script script/Deploy.s.sol --rpc-url sepolia --account <name> --broadcast --slow --skip-simulation --priority-gas-price 10000
 ```
 
-The last two options set a fee floor, in wei. Without them, the large token deployment can sit unmined if Sepolia's base fee rises while it waits, which happened on 3 December 2026. At current Sepolia prices the floor costs a few millionths of an ETH.
+The last option sets a minimum tip, in wei, so that the large token deployment does not sit unmined if Sepolia's base fee rises while it waits, which happened on 3 December 2026. A fixed maximum fee is deliberately not set: when the base fee rose some three thousand times between 3 and 8 December 2026, a capped command was rejected by the network.
 
 Sepolia runs the Glamsterdam rules since 6 October 2026, which raise the cost of deploying contracts; `--skip-simulation` lets the node estimate gas under those rules. `--slow` sends one transaction at a time, which accounts upgraded to smart accounts (EIP-7702) require. Record the printed values in `deployments/sepolia.json`.
 
@@ -145,4 +145,4 @@ Code and documentation are licensed under the [Apache License 2.0](LICENSE). The
 
 ## Author
 
-Robin Gregory Lefebvre, Zurich. [github.com/RobinLefebvreZH](https://github.com/RobinLefebvreZH)
+Robin Lefebvre, Zurich. [github.com/RobinLefebvreZH](https://github.com/RobinLefebvreZH)

@@ -4,8 +4,8 @@
   "private": true,
   "description": "Zero-knowledge proof of eligibility under the Swiss Lex Koller (BewG) for CMTAT tokens. Research prototype.",
   "license": "Apache-2.0",
-  "author": "Robin Gregory Lefebvre <robin.lefebvre.zh@gmail.com>",
-  "repository": { "type": "git", "url": "https://github.com/RobinLefebvreZH/06-lex-koller-zk-eligibility.git" },
+  "author": "Robin Lefebvre <robin.lefebvre.zh@gmail.com>",
+  "repository": { "type": "git", "url": "https://github.com/RobinLefebvreZH/lex-koller-zk-eligibility.git" },
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {

@@ -8,7 +8,7 @@ Zero-knowledge proof of Lex Koller (BewG) eligibility for tokenised Swiss real e
 
 Tokenised shares of a Swiss residential real estate company may only reach holders who are not persons abroad under the Lex Koller (BewG), unless an authorisation exists. Today, platforms enforce this by writing identity claims next to each wallet, so the whole market can read them. This project replaces that public claim with a zero-knowledge proof: the ledger learns that the holder is eligible, and nothing else. The issuer still knows its investors and can answer the cantonal authority, because privacy is gained towards the market, not towards the State.
 
-The design follows the working paper *Proving Eligibility Without Disclosure* by Robin Lefebvre (November 2026), included in [docs/paper/](docs/paper/) as PDF and Word files.
+The design follows the working paper *Proving Eligibility Without Disclosure* by Robin Lefebvre, included in [docs/paper/](docs/paper/) as PDF and Word files, with the provisions it cites in full in French. It is an ongoing working paper, updated as regulation and technology evolve. It reports the Sepolia test of 8 December 2026 and discusses the draft revision of the Lex Koller put to consultation on 15 April 2026.
 
 ## Goal
 

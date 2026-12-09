@@ -30,12 +30,14 @@ A working proof of concept on Ethereum Sepolia, then a limited mainnet proof of 
 
 | Contract | Address |
 |---|---|
-| BewGEligibilityRule | [0x62d4c25a8FA2774AE5075C36A5295118431BCA30](https://sepolia.etherscan.io/address/0x62d4c25a8FA2774AE5075C36A5295118431BCA30) |
-| CMTA RuleEngine v3.0.0-rc7 | [0x27F02Afce9ec2050245a0E45955E900C5B85092d](https://sepolia.etherscan.io/address/0x27F02Afce9ec2050245a0E45955E900C5B85092d) |
-| CMTATStandalone v3.0.0 | [0x02dE9A0ca8A7fe529873d683fd3bb4041d1becDF](https://sepolia.etherscan.io/address/0x02dE9A0ca8A7fe529873d683fd3bb4041d1becDF) |
-| Semaphore v4 (official, shared), group 25 | [0xC10E5102A2Cc077BE3B9740Fc0Ad7e27Ff8E0245](https://sepolia.etherscan.io/address/0xC10E5102A2Cc077BE3B9740Fc0Ad7e27Ff8E0245) |
+| BewGEligibilityRule | [0x62d4c25a8FA2774AE5075C36A5295118431BCA30](https://sepolia.etherscan.io/address/0x62d4c25a8FA2774AE5075C36A5295118431BCA30#code) |
+| CMTA RuleEngine v3.0.0-rc7 | [0x27F02Afce9ec2050245a0E45955E900C5B85092d](https://sepolia.etherscan.io/address/0x27F02Afce9ec2050245a0E45955E900C5B85092d#code) |
+| CMTATStandalone v3.0.0 | [0x02dE9A0ca8A7fe529873d683fd3bb4041d1becDF](https://sepolia.etherscan.io/address/0x02dE9A0ca8A7fe529873d683fd3bb4041d1becDF#code) |
+| Semaphore v4 (official, shared), group 25 | [0xC10E5102A2Cc077BE3B9740Fc0Ad7e27Ff8E0245](https://sepolia.etherscan.io/address/0xC10E5102A2Cc077BE3B9740Fc0Ad7e27Ff8E0245#code) |
 
 Deployed on 3 December 2026. Details in [deployments/sepolia.json](deployments/sepolia.json). Checked after deployment: the token reads from the RuleEngine, and the RuleEngine accepts calls from the token only. Test network only; no personal data is written to these contracts.
+
+The source code of every contract above is verified on Etherscan: each link opens the **Contract** tab, where the published source can be read and compared with this repository. Semaphore is the official deployment, verified by its maintainers.
 
 In this deployment the attestation service is the wallet that also acts as registrar in the crypto-shredding pilot (05). That is harmless on a test network; in a real deployment the two roles belong to separate services with separate keys.
 
